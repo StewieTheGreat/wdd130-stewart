@@ -1,0 +1,301 @@
+/* ==========================================================
+   Stewart Cyber - main.css
+   Shared styles (header, nav, footer, buttons) + child page
+   layout (banner, alternating rows, call-to-action strip).
+   ========================================================== */
+
+:root {
+    --navy: #0B1F3A;
+    --light: #E8EEF4;
+    --teal: #00B89C;
+    --amber: #F2A900;
+    --white: #FFFFFF;
+    --heading-font: "Space Grotesk", Arial, sans-serif;
+    --body-font: "Inter", Arial, sans-serif;
+    --max-width: 1100px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--navy);
+    background-color: var(--light);
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; }
+
+p {
+    margin: 0 0 1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--teal);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+    background-color: var(--navy);
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.logo-link img {
+    width: 180px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.main-nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.4rem 0;
+    border-bottom: 3px solid transparent;
+}
+
+.main-nav a:hover {
+    color: var(--amber);
+}
+
+.main-nav a.active {
+    border-bottom-color: var(--teal);
+}
+
+/* Hamburger button (hidden on wide screens) */
+.menu-button {
+    display: none;
+    background: none;
+    border: 2px solid var(--teal);
+    border-radius: 6px;
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+.menu-button span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    margin: 4px 0;
+    background-color: var(--white);
+}
+
+/* ---------- Child page banner ---------- */
+
+.page-banner {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.page-banner p {
+    max-width: 750px;
+    margin: 0;
+}
+
+/* ---------- Alternating rows ---------- */
+
+.rows {
+    padding-top: 2.5rem;
+    padding-bottom: 1rem;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    scroll-margin-top: 1rem;
+}
+
+.row.reverse {
+    flex-direction: row-reverse;
+}
+
+.row-media,
+.row-text {
+    flex: 1;
+}
+
+.row-media img {
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(11, 31, 58, 0.15);
+}
+
+.row-media.two-images {
+    display: grid;
+    gap: 1rem;
+}
+
+.row.full .row-text {
+    background-color: var(--white);
+    border-left: 5px solid var(--teal);
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+}
+
+.skills {
+    font-size: 0.95rem;
+}
+
+.skills strong {
+    font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    display: inline-block;
+    background-color: var(--teal);
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--teal);
+    border-radius: 6px;
+}
+
+.button:hover {
+    background-color: var(--amber);
+    border-color: var(--amber);
+}
+
+.button-outline {
+    background-color: transparent;
+    color: var(--navy);
+}
+
+/* ---------- Call-to-action strip ---------- */
+
+.cta {
+    background-color: var(--white);
+    text-align: center;
+    padding: 2.5rem 0;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.footer-inner p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: var(--white);
+}
+
+.site-footer a:hover {
+    color: var(--amber);
+}
+
+/* ---------- Mobile (below 700px) ---------- */
+
+@media (max-width: 699px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+
+    .menu-button {
+        display: block;
+    }
+
+    .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 0.75rem;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .main-nav a.active {
+        border-bottom: 3px solid var(--teal);
+    }
+
+    .row,
+    .row.reverse {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+    }
+
+    .row.full .row-text {
+        padding: 1.25rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}

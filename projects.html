@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hands-on cybersecurity and IT projects by Austin Stewart: a segmented OpenWrt home network, a Proxmox home lab, and a CCDC practice environment.">
+    <meta name="author" content="Austin Stewart">
+    <title>Projects | Austin Stewart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="Stewart Cyber logo" width="180" height="81">
+            </a>
+            <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="main-nav" class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="projects.html" class="active" aria-current="page">Projects</a>
+                <a href="about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <h1>Projects</h1>
+                <p>These are hands-on projects I've built to practice defending and managing real systems. Each one lists what I built, how I tested it, and what it taught me. For safety, I removed real addresses and device names from my screenshots.</p>
+            </div>
+        </section>
+
+        <div class="container rows">
+            <section class="row" id="network">
+                <div class="row-media two-images">
+                    <img src="images/network-diagram.png" alt="Diagram of my home network split into four VLANs behind an OpenWrt firewall" width="1200" height="675" loading="lazy">
+                    <img src="images/adguard-dashboard.png" alt="AdGuard Home dashboard showing DNS queries blocked across my network" width="1200" height="675" loading="lazy">
+                </div>
+                <div class="row-text">
+                    <h2>Segmented Home Network (OpenWrt)</h2>
+                    <p>My home network used to be one flat network. I replaced the consumer router with a dedicated OpenWrt firewall and split the network into four VLANs: trusted devices, smart-home (IoT), guests, and management. Firewall rules let the TV reach only the one media server port it needs and block every other path into the trusted network. I staged the configuration, tested it on an isolated bench network before the cutover, and wrote a rollback plan. AdGuard Home now filters DNS for every VLAN.</p>
+                    <p class="skills"><strong>Skills:</strong> VLANs, firewall rules, DNS filtering, change management.</p>
+                </div>
+            </section>
+
+            <section class="row reverse" id="proxmox">
+                <div class="row-media">
+                    <img src="images/proxmox-dashboard.png" alt="Proxmox dashboard listing the containers that run my home lab services" width="1200" height="675" loading="lazy">
+                </div>
+                <div class="row-text">
+                    <h2>Proxmox Home Lab</h2>
+                    <p>A Proxmox server runs my services in lightweight Linux containers, including a media server with Intel hardware transcoding and a MySQL database I use for my classes. Tailscale gives me remote access without opening any ports on my router, and nightly backups of the database container keep the last seven restore points.</p>
+                    <p class="skills"><strong>Skills:</strong> Virtualization, Linux administration, backups, secure remote access.</p>
+                </div>
+            </section>
+
+            <section class="row" id="ccdc">
+                <div class="row-media">
+                    <img src="images/ccdc-snapshots.png" alt="Snapshot list for a practice machine showing a clean baseline to roll back to" width="1200" height="675" loading="lazy">
+                </div>
+                <div class="row-text">
+                    <h2>CCDC Practice Environment</h2>
+                    <p>For RMCCDC practice I built an isolated environment on my Proxmox server with saved snapshots, so the team can break a system and then roll it back to a known-good state. I also keep check scripts and write-ups from our practice runs and tabletop exercises in a private repository.</p>
+                    <p class="skills"><strong>Skills:</strong> System hardening, incident response practice, documentation, teamwork.</p>
+                </div>
+            </section>
+
+            <section class="row full" id="coursework">
+                <div class="row-text">
+                    <h2>Coursework Highlights</h2>
+                    <p>In ITM 220 I design and query relational databases with SQL. In ITM 300 Cloud Foundations I'm building a vehicle service app on AWS one module at a time using the AWS Academy Learner Lab.</p>
+                    <p class="skills"><strong>Skills:</strong> SQL, AWS basics.</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="cta">
+            <div class="container">
+                <h3>Want to know more about me?</h3>
+                <div class="button-group">
+                    <a href="about.html" class="button">About me</a>
+                    <a href="index.html" class="button button-outline">Back to Home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-links">
+                <!-- TODO: replace # with Austin's GitHub and LinkedIn profile URLs -->
+                <a href="#">GitHub</a> | <a href="#">LinkedIn</a>
+            </p>
+            <p>&copy; 2026 Austin Stewart</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuButton = document.getElementById("menu-button");
+        const mainNav = document.getElementById("main-nav");
+        menuButton.addEventListener("click", () => {
+            const isOpen = mainNav.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", isOpen);
+            menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+        });
+    </script>
+</body>
+</html>
