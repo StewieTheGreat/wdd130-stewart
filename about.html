@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hands-on cybersecurity and IT projects by Austin Stewart: a segmented OpenWrt home network, a Proxmox home lab, and a CCDC practice environment.">
+    <meta name="author" content="Austin Stewart">
+    <title>About Me | Austin Stewart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="Stewart Cyber logo" width="180" height="81">
+            </a>
+            <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="main-nav" class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="about.html" class="active" aria-current="page">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <h1>About Me</h1>
+                <p>I'm Austin Stewart, a Cybersecurity student at BYU-Idaho. I work full-time while earning my degree, which has taught me to manage my time and finish what I start. I'm looking for a full-time, entry-level role in IT help desk, IT support, or security.</p>
+            </div>
+        </section>
+
+        <div class="container rows">
+            <section class="row" id="network">
+                <div class="row-media">
+                    <img src="images/security-plus-badge.png" alt="CompTIA Security+ certification badge" width="1200" height="675" loading="lazy">
+                </div>
+                <div class="row-text">
+                    <h2>Education and certification</h2>
+                    <p>B.S. in Cybersecurity, BYU-Idaho, expected 2028. Relevant coursework: Networking (CYBER 240), SQL (ITM 220), and Cloud Foundations (ITM 300). CompTIA Security+, earned December 2025. </p>
+                </div>
+            </section>
+
+            <section class="row reverse" id="proxmox">
+                <div class="row-media">
+                    <img src="images/headshot.jpg" alt="Proxmox dashboard listing the containers that run my home lab services" width="1200" height="675" loading="lazy">
+                </div>
+                <div class="row-text">
+                    <h2>Experience</h2>
+                    <p> <strong>Team Captain, RMCCDC (December 2025 to present):</strong>  I lead our team on the defense side of the Rocky Mountain Collegiate Cyber Defense Competition and maintain the practice environment we train in.</p>
+                    <p><strong>Home Lab Builder, self-directed (October 2025 to present): </strong>I design, secure, and document a home network and server, from VLAN firewall rules to backups and remote access.</p>
+
+                </div>
+            </section>
+
+            <section class="row" id="ccdc">
+                <div class="row-media">
+                    <img src="images/workstation.jpg" alt="Snapshot list for a practice machine showing a clean baseline to roll back to" width="1200" height="675" loading="lazy">
+                </div>
+                <div class="row-text">
+                    <h2>Skills</h2>
+                    <p class="skills"><strong>Skills:</strong> Networking and VLANs, Linux and Proxmox, firewalls and DNS filtering, SQL and AWS basics. </p>
+                </div>
+            </section>
+
+            <section class="row full" id="coursework">
+                <div class="row-text">
+                    <h2>Let's connect</h2>
+                    <p>I'm looking for a full-time, entry-level help desk, IT support, or cybersecurity role. The best ways to reach me are LinkedIn and GitHub.</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="cta">
+            <div class="container">
+                <h3>Want to know more about me?</h3>
+                <div class="button-group">
+                    <a href="projects.html" class="button">Projects</a>
+                    <a href="index.html" class="button button-outline">Back to Home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-links">
+                <!-- TODO: replace # with Austin's GitHub and LinkedIn profile URLs -->
+                <a href="#">GitHub</a> | <a href="#">LinkedIn</a>
+            </p>
+            <p>&copy; 2026 Austin Stewart</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuButton = document.getElementById("menu-button");
+        const mainNav = document.getElementById("main-nav");
+        menuButton.addEventListener("click", () => {
+            const isOpen = mainNav.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", isOpen);
+            menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+        });
+    </script>
+</body>
+</html>
