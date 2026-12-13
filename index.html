@@ -1,30 +1,143 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Stewart Cyber, the cybersecurity portfolio of Austin Stewart.">
-<title>Stewart Cyber | Home</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="stylesheet" href="styles/main.css">
 </head>
+
 <body>
-<header>
-<h1>Stewart Cyber</h1>
-<nav>
-<a href="index.html">Home</a>
-<a href="projects.html">Projects</a>
-<a href="about.html">About</a>
-</nav>
-</header>
 
-<main>
-<section>
-<h2>Site under construction</h2>
-<p>This website is being built by our WDD 130 development team. The full homepage, Projects page, and About page are coming soon.</p>
-</section>
-</main>
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="projects.html">Projects</a>
+        </nav>
+    </header>
 
-<footer>
-<p>Stewart Cyber | WDD 130</p>
-</footer>
+    <main>
+
+        <!-- Page Banner -->
+        <section class="projects-banner">
+            <h1>Projects</h1>
+            <p>
+                These are hands-on projects I've built to practice defending
+                and managing real systems. Each one lists what I built, how I
+                tested it, and what it taught me. For safety, I removed real
+                addresses and device names from my screenshots.
+            </p>
+        </section>
+
+        <!-- Project 1 -->
+        <section class="project" id="network">
+            <h2>Segmented Home Network (OpenWrt)</h2>
+
+            <p>
+                My home network used to be one flat network. I replaced the
+                consumer router with a dedicated OpenWrt firewall and split
+                the network into four VLANs: trusted devices, smart-home
+                (IoT), guests, and management. Firewall rules let the TV
+                reach only the one media server port it needs and block
+                every other path into the trusted network. I staged the
+                configuration, tested it on an isolated bench network
+                before the cutover, and wrote a rollback plan. AdGuard Home
+                now filters DNS for every VLAN.
+            </p>
+
+            <p class="skills">
+                <strong>Skills:</strong> VLANs, firewall rules, DNS filtering,
+                change management.
+            </p>
+
+            <div class="project-images">
+                <img src="images/network-diagram.png"
+                     alt="Diagram showing the segmented home network">
+
+                <img src="images/adguard-dashboard.png"
+                     alt="AdGuard Home DNS filtering dashboard">
+            </div>
+        </section>
+
+        <!-- Project 2 -->
+        <section class="project" id="proxmox">
+            <h2>Proxmox Home Lab</h2>
+
+            <p>
+                A Proxmox server runs my services in lightweight Linux
+                containers, including a media server with Intel hardware
+                transcoding and a MySQL database I use for my classes.
+                Tailscale gives me remote access without opening any ports
+                on my router, and nightly backups of the database container
+                keep the last seven restore points.
+            </p>
+
+            <p class="skills">
+                <strong>Skills:</strong> Virtualization, Linux administration,
+                backups, secure remote access.
+            </p>
+
+            <div class="project-images">
+                <img src="images/proxmox-dashboard.png"
+                     alt="Proxmox server dashboard">
+            </div>
+        </section>
+
+        <!-- Project 3 -->
+        <section class="project">
+            <h2>CCDC Practice Environment</h2>
+
+            <p>
+                For RMCCDC practice, I built an isolated environment on my
+                Proxmox server with saved snapshots, so the team can break
+                a system and then roll it back to a known-good state. I
+                also keep check scripts and write-ups from our practice
+                runs and tabletop exercises in a private repository.
+            </p>
+
+            <p class="skills">
+                <strong>Skills:</strong> System hardening, incident response
+                practice, documentation, teamwork.
+            </p>
+
+            <div class="project-images">
+                <img src="images/ccdc-snapshots.png"
+                     alt="CCDC practice environment snapshots">
+            </div>
+        </section>
+
+        <!-- Project 4 -->
+        <section class="project">
+            <h2>Coursework Highlights</h2>
+
+            <p>
+                In ITM 220, I design and query relational databases with SQL.
+                In ITM 300 Cloud Foundations, I'm building a vehicle service
+                app on AWS one module at a time using the AWS Academy
+                Learner Lab.
+            </p>
+
+            <p class="skills">
+                <strong>Skills:</strong> SQL, AWS basics.
+            </p>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="call-to-action">
+            <h3>Want to know more about me?</h3>
+
+            <a href="about.html" class="button">About Me</a>
+
+            <a href="index.html" class="button">Back to Home</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Projects</p>
+    </footer>
+
 </body>
 </html>
